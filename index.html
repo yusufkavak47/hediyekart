@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yılbaşı Kartı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Kar taneleri animasyonu */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .container {
+            position: relative;
+            width: 500px;
+            height: 600px;
+            perspective: 1000px;
+        }
+
+        /* Zarf tasarımı */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: all 0.8s ease;
+        }
+
+        .envelope.opened {
+            transform: translateY(-50px);
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 500px;
+            height: 320px;
+            background: linear-gradient(135deg, #c41e3a 0%, #dc143c 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            top: 140px;
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-bottom: 180px solid #8b0000;
+            top: 140px;
+            transition: transform 0.8s ease;
+            transform-origin: top center;
+            z-index: 3;
+        }
+
+        .envelope.opened .envelope-front {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-top: 180px solid #dc143c;
+            top: 140px;
+            z-index: 1;
+        }
+
+        /* Altın yaldız detayları */
+        .envelope-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .gold-line {
+            position: absolute;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            top: 280px;
+            left: 10%;
+            z-index: 2;
+        }
+
+        /* Aç butonu */
+        .open-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #8b0000;
+            border: none;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+            z-index: 4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .open-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .open-button.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Kağıt kartı */
+        .card {
+            position: absolute;
+            width: 450px;
+            height: 550px;
+            background: linear-gradient(135deg, #fffef9 0%, #f8f5f0 100%);
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            top: 25px;
+            left: 25px;
+            opacity: 0;
+            transform: scale(0.3) translateY(200px);
+            transition: all 1s ease;
+            z-index: 2;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .card.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Kartın üst kısmında dekoratif çizgiler */
+        .card-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #c41e3a 0%, #dc143c 100%);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .christmas-icon {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+            margin-top: 60px;
+        }
+
+        .card h1 {
+            text-align: center;
+            color: #c41e3a;
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 3px;
+        }
+
+        .card p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 16px;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            font-size: 18px;
+            margin-top: 40px;
+        }
+
+        /* Yıldız dekorasyonları */
+        .star {
+            position: absolute;
+            color: #ffd700;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .star:nth-child(1) { top: 10%; left: 10%; font-size: 20px; }
+        .star:nth-child(2) { top: 20%; right: 15%; font-size: 16px; animation-delay: 0.5s; }
+        .star:nth-child(3) { bottom: 15%; left: 20%; font-size: 18px; animation-delay: 1s; }
+        .star:nth-child(4) { bottom: 10%; right: 10%; font-size: 22px; animation-delay: 1.5s; }
+    </style>
+</head>
+<body>
+    <!-- Kar taneleri -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <div class="container">
+        <!-- Zarf -->
+        <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-decoration">
+                <div class="gold-line"></div>
+            </div>
+            
+            <button class="open-button" id="openButton">Aç 🎁</button>
+        </div>
+
+        <!-- Kart -->
+        <div class="card" id="card">
+            <div class="card-decoration">
+                <div class="christmas-icon">🎄</div>
+            </div>
+            
+            <div class="star">✨</div>
+            <div class="star">⭐</div>
+            <div class="star">✨</div>
+            <div class="star">⭐</div>
+            
+            <div class="card-content">
+                <h1>MUTLU YILLAR</h1>
+                
+                <p>
+                    Yeni bir yıla girerken sana güzel dileklerimi iletmek istedim. İnsanların hayatına dokunma şeklin, işine verdiğin emek ve enerjin gerçekten çok kıymetli. Hedeflerine yürürken yanında seni anlayan ve destekleyen insanların olması önemli; bu yolda destek olabilmek benim için de güzel olur.
+                </p>
+                
+                <p>
+                    2026'nın sana sağlık, huzur, ilham ve emeklerinin karşılığını fazlasıyla aldığın anlar getirmesini diliyorum. Yeni yılın kalbine iyi gelsin. Mutlu yıllar 🎄✨
+                </p>
+                
+                <div class="signature">
+                    — Yusuf Kavak
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Kar taneleri oluşturma
+        const snowflakesContainer = document.getElementById('snowflakes');
+        const snowflakeSymbols = ['❄', '❅', '❆'];
+        
+        for (let i = 0; i < 50; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.textContent = snowflakeSymbols[Math.floor(Math.random() * snowflakeSymbols.length)];
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            snowflakesContainer.appendChild(snowflake);
+        }
+
+        // Zarf açma animasyonu
+        const openButton = document.getElementById('openButton');
+        const envelope = document.getElementById('envelope');
+        const card = document.getElementById('card');
+
+        openButton.addEventListener('click', function() {
+            // Butonu gizle
+            openButton.classList.add('hidden');
+            
+            // Zarfı aç
+            envelope.classList.add('opened');
+            
+            // Kağıdı göster (biraz gecikmeyle)
+            setTimeout(() => {
+                card.classList.add('show');
+            }, 400);
+        });
+    </script>
+</body>
+</html>
